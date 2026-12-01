@@ -1,0 +1,5 @@
+type Summary { text: Text, sentiment: enum("positive", "negative") }
+
+step summarize(doc: Text) -> Summary { prompt: "Summarize this." retry: 9 token_limit: 3000 }
+
+workflow w(doc: Text) -> Summary { let s = summarize(doc); return s; }
