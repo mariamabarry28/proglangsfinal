@@ -1,0 +1,14 @@
+type Summary { text: Text, sentiment: enum("positive", "neutral", "negative") }
+type Ticket { priority: enum("low", "high"), reason: Text }
+
+step summarize(doc: Text) -> Summary { prompt: "Summarize the message in two sentences and label its sentiment." retry: 2 token_limit: 300 }
+step escalate(doc: Text, s: Summary) -> Ticket { prompt: "Write a support ticket for this unhappy customer." token_limit: 200 }
+
+workflow triage(doc: Text) -> Summary {
+  let s = summarize(doc);
+  if s.sentiment == "negative" then {
+    let t = escalate(doc, s);
+    return s;
+  }
+  return s;
+}
