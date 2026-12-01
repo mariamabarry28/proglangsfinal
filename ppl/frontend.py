@@ -35,6 +35,8 @@ def parse(source, path=None):
         return get_parser(path).parse(source), []
     except UnexpectedInput as e:
         expected = sorted(getattr(e, "expected", None) or getattr(e, "allowed", None) or [])
+        names = {t.name: t.pattern.value for t in get_parser(path).terminals}
+        expected = sorted({names.get(x, x) if x.startswith("__ANON") or x.startswith("__anon") else x for x in expected})
         expected = [x.lower() if x.isupper() and len(x) > 1 and x not in ("NAME", "STRING", "INT", "NUMBER") else x for x in expected]
         line_text = source.splitlines()[e.line - 1] if getattr(e, "line", 0) and e.line > 0 else ""
         snippet = line_text[max(0, e.column - 20): e.column + 20].strip() if line_text else ""
