@@ -1,0 +1,2 @@
+step summarize(doc: Text) -> Text { token_limit: 300 prompt: "Summarize this." }
+workflow w(doc: Text) -> Text { let s = summarize(doc) return s; }
