@@ -1,0 +1,13 @@
+type Entities {
+  people: List[Text]
+}
+
+step extract(doc: Text) {
+  prompt: "Extract the names of people in: {doc}"
+  retry: 2
+}
+
+workflow run_extract(input_doc: Text) -> Entities {
+  let data = extract(input_doc);
+  return data;
+}
