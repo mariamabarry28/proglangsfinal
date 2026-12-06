@@ -14,8 +14,8 @@ from .diagnostics import Diagnostic
 from .frontend import steps_of
 from .llm import GeminiClient
 
-PRIMS = {"Text": "STRING", "Int": "INTEGER", "Float": "NUMBER", "Bool": "BOOLEAN"}
-PY = {"Text": str, "Int": int, "Float": (int, float), "Bool": bool}
+PRIMS = {"Text": "STRING", "Int": "INTEGER", "Float": "NUMBER", "Number": "NUMBER", "Bool": "BOOLEAN"}
+PY = {"Text": str, "Int": int, "Float": (int, float), "Number": (int, float), "Bool": bool}
 
 
 class PipelineError(Exception):
@@ -43,9 +43,15 @@ def to_schema(t, types):
             return {"type": "OBJECT",
                     "properties": {k: to_schema(v, types) for k, v in fields.items()},
                     "required": list(fields)}
-    if isinstance(t, Tree) and t.children and all(isinstance(c, Token) and c.type == "STRING" for c in t.children):
-        return {"type": "STRING", "enum": [str(c)[1:-1] for c in t.children]}
-    # List/Map/Optional currently parse the same as their inner type (grammar needs aliases).
+    if isinstance(t, Tree):
+        if t.data == "list_type":
+            return {"type": "ARRAY", "items": to_schema(t.children[0], types)}
+        if t.data == "optional_type":
+            return {**to_schema(t.children[0], types), "nullable": True}
+        if t.data == "map_type":
+            return {"type": "OBJECT"}  # free-form keys; values checked by validate()
+        if t.children and all(isinstance(c, Token) and c.type == "STRING" for c in t.children):
+            return {"type": "STRING", "enum": [str(c)[1:-1] for c in t.children]}
     return {"type": "STRING"}
 
 
@@ -56,6 +62,12 @@ def validate(value, t, types):
         return isinstance(value, dict) and all(k in value and validate(value[k], ft, types)
                                                for k, ft in types[str(t)].items())
     if isinstance(t, Tree):
+        if t.data == "list_type":
+            return isinstance(value, list) and all(validate(v, t.children[0], types) for v in value)
+        if t.data == "optional_type":
+            return value is None or validate(value, t.children[0], types)
+        if t.data == "map_type":
+            return isinstance(value, dict) and all(validate(v, t.children[0], types) for v in value.values())
         return value in [str(c)[1:-1] for c in t.children]
     return True
 
@@ -114,7 +126,15 @@ class Runner:
             return v
         if d == "comparison":
             a, op, b = self.eval(e.children[0], env), str(e.children[1]), self.eval(e.children[2], env)
-            return {"==": a == b, "!=": a != b, "<": a < b, ">": a > b, "<=": a <= b, ">=": a >= b}[op]
+            if op in ("==", "!="):
+                return (a == b) if op == "==" else (a != b)
+            try:
+                return {"<": lambda: a < b, ">": lambda: a > b, "<=": lambda: a <= b, ">=": lambda: a >= b}[op]()
+            except TypeError:
+                raise PipelineError(Diagnostic("runtime", "E_COMPARE", f"cannot compare {a!r} {op} {b!r}",
+                                               "check the step's output type"))
+        if d == "not_op":
+            return not self.eval(e.children[0], env)
         if d == "and_expr":
             return all(self.eval(c, env) for c in e.children)
         if d == "or_expr":
