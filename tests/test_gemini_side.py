@@ -92,3 +92,23 @@ def test_runner_step_retry(tmp_path):
     c, sdk = client(tmp_path, ["{oops", json.dumps({"text": "Fine.", "sentiment": "positive"})])
     out = Runner(tree, client=c, log=lambda *_: None).run(inputs={"doc": "Thanks!"})
     assert out["sentiment"] == "positive" and len(sdk.calls) == 2
+
+
+def test_grammar_keeps_list_optional_map_and_not():
+    src = ('type E { a: List[Text], b: Optional[Int], c: Map[Float], d: Number }\n'
+           'step s(x: Text) -> E { prompt: "p" }\n'
+           'workflow w(x: Text) -> E { let r = s(x); if not r.d == 1 then { return r; } return r; }')
+    tree, diags = check(src)
+    assert diags == []
+    kinds = {t.data for t in tree.iter_subtrees()}
+    assert {"list_type", "optional_type", "map_type", "not_op"} <= kinds
+
+
+def test_not_flips_branch(tmp_path):
+    src = ('type R { mood: Text }\nstep s(x: Text) -> R { prompt: "p" }\n'
+           'step t(x: Text) -> R { prompt: "q" }\n'
+           'workflow w(x: Text) -> R { let r = s(x); if not r.mood == "ok" then { let u = t(x); return u; } return r; }')
+    tree, _ = check(src)
+    c, sdk = client(tmp_path, [json.dumps({"mood": "ok"})])
+    Runner(tree, client=c, log=lambda *_: None).run(inputs={"x": "hi"})
+    assert len(sdk.calls) == 1        # mood is "ok", so `not` skips the branch
