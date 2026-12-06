@@ -14,10 +14,10 @@ type_decl: "type" NAME "{" NAME ":" type_expr ("," NAME ":" type_expr)* ","? "}"
 #Dictionary/Maps is recursive because it can have multiple types
 ?type_expr: PRIMITIVE
 | NAME
-| "List" "[" type_expr "]"
-| "Map" "[" type_expr "]"
-| "Optional" "[" type_expr "]"
-| "enum" "(" STRING ("," STRING)* ")"
+| "List" "[" type_expr "]" -> list_type
+| "Map" "[" type_expr "]" -> map_type
+| "Optional" "[" type_expr "]" -> optional_type
+| "enum" "(" STRING ("," STRING)* ")" -> enum_type
 
 #Step Declaration that includes the body of the steps and the parameters, Included Token Limit to help with Gemini Caching, Retry cap cannot be enforced here
 step_decl: "step" NAME "(" [param ("," param)*] ")" "->" type_expr "{" prompt [retry] [token_limit] "}"
@@ -41,13 +41,14 @@ call: NAME "(" [expr ("," expr)*] ")"
 ?expr: or_expr
 ?or_expr: and_expr ("or" and_expr)*
 ?and_expr: not_expr ("and" not_expr)*
-?not_expr: "not" not_expr | comparison
+?not_expr: "not" not_expr -> not_op
+| comparison
 ?comparison: atom (COMP_OP atom)?
 ?atom: call | field_access | NAME | STRING | NUMBER | "(" expr ")"
 field_access: NAME ("." NAME)+
 
 #Primitive Expansion as first seen in type_decl
-PRIMITIVE: "Text" | "Int" | "Float" | "Bool"
+PRIMITIVE: "Text" | "Int" | "Float" | "Number" | "Bool"
 COMP_OP: "==" | "!=" | "<=" | ">=" | "<" | ">"
 NAME: /[a-zA-Z_][a-zA-Z0-9_]*/
 STRING: /"[^"]*"/
