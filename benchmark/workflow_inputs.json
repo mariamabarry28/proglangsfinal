@@ -1,0 +1,77 @@
+{
+ "extraction": {
+  "program": "examples/workflows/extraction.ppl",
+  "inputs": [
+   "Hi, I'm Priya Nair from Lumen Health. We'd love a demo of your scheduling tool for our 40 clinics. priya@lumenhealth.io",
+   "This is Marcus Webb at Webb Logistics, my login has been broken since Monday, please help.",
+   "Hey! Tasha Green, Bright Path Nonprofit. Interested in partnering on a coding camp this summer. tasha.g@brightpath.org",
+   "Dan from Orbit Foods here. Can you send pricing for 200 seats? dan@orbitfoods.com",
+   "Hello, my name is Keisha Brown (Brown & Co). I was double charged on my last invoice.",
+   "Jordan Lee, Pixel Forge Studios, jordan@pixelforge.gg. Want to co-host a game jam with your team.",
+   "Just saw your talk at DevFest, great job. - Sam Ortiz, freelance",
+   "Ana Ruiz, CFO at Verde Energy. Requesting a quote for the enterprise plan. ana.ruiz@verde.energy",
+   "Support needed: export to CSV fails with error 500. Thanks, Oliver Chen, Chen Analytics",
+   "Hi, Fatima Diallo with Sahel Ventures. Exploring a partnership for our accelerator cohort. fatima@sahel.vc",
+   "I'm Ben Carter, I run IT at Carter Schools. Password resets are not sending emails. ben@carterschools.edu",
+   "Leah Kim from Kim Design here, just wanted to say the new update looks clean!",
+   "Request: 3 year contract pricing for 1,000 users. Contact: Raj Patel, Northwind Retail, raj.patel@northwind.com",
+   "Grace Okafor (Okafor Media). Could we feature your founder on our podcast? grace@okafor.media",
+   "Hey it's Luis from Luis Auto Repair, the calendar sync keeps duplicating appointments.",
+   "Morgan Blake, Head of Partnerships at Atlas Bank. Let's discuss an integration. mblake@atlasbank.com",
+   "Hi, Chris Young, student at Morehouse. Do you offer education discounts?",
+   "Emma Stone at Stone Legal. Our account was locked after a failed payment. emma@stonelegal.law",
+   "Nate Rivera, Rivera Fitness, nate@riverafit.co. Looking to buy licenses for 12 trainers.",
+   "Random thought from Zoe: your logo would look better in green."
+  ]
+ },
+ "classification": {
+  "program": "examples/workflows/classification.ppl",
+  "inputs": [
+   "Your app deleted my files and nobody answered my emails for three days.",
+   "Thanks so much, the fix worked perfectly!",
+   "I can't log in and I have a presentation in 20 minutes, this is unacceptable.",
+   "Is there a dark mode coming soon?",
+   "Billing charged me twice this month and support hung up on me.",
+   "Love the new dashboard, keep it up.",
+   "The export button does nothing on Safari.",
+   "Can I change the email on my account?",
+   "This is the third time the app crashed during checkout. I'm done.",
+   "Quick question about API rate limits.",
+   "Your onboarding video was super helpful.",
+   "I was promised a refund two weeks ago and still nothing.",
+   "Does the student plan include the analytics feature?",
+   "The new update made everything slower and I hate it.",
+   "Great support experience today, thank you Maya!",
+   "My data is gone after the update. Fix this now.",
+   "Can you add Spanish language support?",
+   "I have been waiting on hold for 45 minutes.",
+   "Everything works fine, just saying hi.",
+   "You charged my card after I cancelled. I'm reporting this."
+  ]
+ },
+ "summarize_critique": {
+  "program": "examples/workflows/summarize_critique.ppl",
+  "inputs": [
+   "The city council voted 7-2 on Tuesday to add protected bike lanes on three downtown streets. Supporters cited safety data; opponents worried about losing 120 parking spaces. Construction starts in March.",
+   "Researchers found that students who slept 8 hours before exams scored 10% higher on average than those who slept 5 hours, in a study of 600 college students.",
+   "The company reported record revenue of $4.2 billion, up 18% year over year, driven by cloud services. Shares rose 6% after hours.",
+   "A new library branch opened in West End with a makerspace, 3D printers, and free coding classes for teens on weekends.",
+   "The state approved a $50 million grant to expand rural broadband, aiming to connect 30,000 homes by 2028.",
+   "Scientists observed a comet that will be visible to the naked eye in February for the first time in 50 years.",
+   "The university announced tuition will stay flat next year while housing costs rise 4%.",
+   "A local startup raised $3 million to build AI tools that help small farms predict crop yields.",
+   "Heavy rain caused flooding on I-85 Monday morning, closing two lanes for six hours.",
+   "The museum's new exhibit features 200 works by Black artists from the Harlem Renaissance.",
+   "The airline will add nonstop flights from Atlanta to Lagos starting in June.",
+   "A study found that remote workers took 20% fewer sick days but reported more loneliness.",
+   "The school board approved later start times for high schools, beginning next fall.",
+   "The city will replace 5,000 streetlights with LEDs, saving an estimated $1.2 million a year.",
+   "A new vaccine trial showed 92% effectiveness in early results across 10,000 participants.",
+   "The national park will require timed entry reservations during summer weekends.",
+   "The tech conference drew 15,000 attendees and announced next year's host city as Atlanta.",
+   "Grocery prices fell 1.5% last month, the first drop in two years, led by eggs and produce.",
+   "The hospital opened a new pediatric wing with 40 beds and a rooftop garden.",
+   "Engineers completed a bridge retrofit that will let it withstand a magnitude 7 earthquake."
+  ]
+ }
+}

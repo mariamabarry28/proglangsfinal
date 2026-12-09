@@ -1,0 +1,7 @@
+# Calls a step that does not exist and uses a variable before it is bound
+step summarize(doc: Text) -> Text { prompt: "Summarize: {doc}" token_limit: 200 }
+workflow run(doc: Text) -> Text {
+  let s = summarise(doc);
+  let r = summarize(draft);
+  return r;
+}

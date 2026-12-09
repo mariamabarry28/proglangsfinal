@@ -1,0 +1,23 @@
+digraph "triage" {
+  rankdir=TB;
+  node [fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  n1 [label="triage(ticket: Text)", shape="oval"];
+  n2 [label="output: Text", shape="oval"];
+  n3 [label="analysis = analyze_ticket(ticket)\n-> TicketAnalysis | retry 2 | 250 tok", shape="box", style="rounded"];
+  n1 -> n3;
+  n4 [label="analysis.sentiment == \"negative\"", shape="diamond"];
+  n3 -> n4;
+  n5 [label="res = escalate(ticket)\n-> Text | retry 1 | 150 tok", shape="box", style="rounded"];
+  n4 -> n5 [label="true"];
+  n1 -> n5 [style="dashed", color="gray50", arrowhead="open"];
+  n6 [label="return res", shape="box", style="filled", fillcolor="#e8f0fe"];
+  n5 -> n6;
+  n6 -> n2;
+  n7 [label="res = auto_reply(ticket)\n-> Text | 200 tok", shape="box", style="rounded"];
+  n4 -> n7 [label="false"];
+  n1 -> n7 [style="dashed", color="gray50", arrowhead="open"];
+  n8 [label="return res", shape="box", style="filled", fillcolor="#e8f0fe"];
+  n7 -> n8;
+  n8 -> n2;
+}

@@ -1,4 +1,4 @@
-"""Prompts that teach Gemini the PPL language (Condition a) and ask it to fix errors (repair loop)."""
+"""Prompts that teach Gemini the PromptGate language (Condition a) and ask it to fix errors (repair loop)."""
 import json
 
 EXAMPLES = '''\
@@ -26,9 +26,9 @@ workflow read_invoice(doc: Text) -> Invoice { let inv = extract(doc); return inv
 
 RULES = '''\
 Rules:
-- Output ONLY PPL source code. No markdown fences, no explanation.
+- Output ONLY PromptGate source code. No markdown fences, no explanation.
 - A file is made of type, step and workflow declarations.
-- Primitive types: Text, Int, Float, Bool. Also List[T], Map[T], Optional[T], enum("a", "b").
+- Primitive types: Text, Int, Float, Number, Bool. Also List[T], Map[T], Optional[T], enum("a", "b").
 - Every step needs: prompt: "..." then optional retry: N (N <= 3) then optional token_limit: N, in that order.
 - Inside a workflow: let x = step(args);   if cond then { ... } else { ... }   return expr;
 - let can only bind a step call. Strings use double quotes. Statements end with ;
@@ -38,20 +38,20 @@ Rules:
 
 
 def system_prompt(grammar_text, budget):
-    return ("You translate English requests into programs in PPL, a small typed language for "
+    return ("You translate English requests into programs in PromptGate, a small typed language for "
             "multi-step LLM pipelines.\n\n"
             "Grammar (Lark EBNF):\n" + grammar_text + "\n\n" + RULES.replace("{budget}", str(budget)) +
             "\nExamples:\n" + EXAMPLES)
 
 
 def request_prompt(user_request):
-    return f"Write a PPL program for this request:\n{user_request}"
+    return f"Write a PromptGate program for this request:\n{user_request}"
 
 
 def repair_prompt(user_request, previous_program, diagnostics):
     diag = json.dumps([d.to_dict() for d in diagnostics], indent=1)
-    return (f"Write a PPL program for this request:\n{user_request}\n\n"
-            f"Your previous program was rejected by the PPL compiler.\n"
+    return (f"Write a PromptGate program for this request:\n{user_request}\n\n"
+            f"Your previous program was rejected by the PromptGate compiler.\n"
             f"Previous program:\n{previous_program}\n\n"
             f"Compiler diagnostics (phase, error_code, message, hint):\n{diag}\n\n"
-            f"Return a corrected, complete PPL program only.")
+            f"Return a corrected, complete PromptGate program only.")

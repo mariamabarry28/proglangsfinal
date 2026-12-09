@@ -4,11 +4,12 @@ with the Gemini layer.
 check(source) -> (tree, diagnostics). An empty diagnostics list means the program is verified.
 
 * Syntax: parsed with grammar.ppl via Lark. Errors become E_SYNTAX diagnostics.
-* Semantics: if Mariama's module `analyzer` exists with analyze(tree) -> list[Diagnostic-like],
-  its results are used. Swap the import below to match her file and function names.
+* Semantics: Mariama's analyzer.py (SemanticAnalyzer) does types, scopes, fields, enums, calls.
+* Pipeline checks (this file): prompt placeholders must be parameters, every path must return.
 * Budget checks (this file): retry cap and the pipeline-wide token budget. They pair with
   her token_limit option, and they run on the parse tree, so they work before her AST lands.
 """
+import re
 from functools import lru_cache
 
 from lark import Lark, Tree, Token
@@ -89,29 +90,89 @@ def budget_checks(tree, budget=None):
     return diags
 
 
+# Repair hints for Mariama's analyzer codes. Her Diagnostic has no hint field, and the repair
+# loop works better when Gemini is told how to fix the error, not just what broke.
+HINTS = {
+    "UNKNOWN_TYPE": "declare the type with `type Name { field: Type }` before using it",
+    "RETRY_LIMIT_EXCEEDED": "use retry: 3 or less",
+    "TOKEN_LIMIT_EXCEEDED": "lower this step's token_limit",
+    "TYPE_MISMATCH": "pass a value whose type matches the step's parameter or the workflow's return type",
+    "UNDEFINED_VARIABLE": "bind the variable with `let name = step(...);` before using it",
+    "UNDEFINED_STEP": "declare the step before calling it, or call a step that exists",
+    "ARG_COUNT_MISMATCH": "pass exactly one argument per declared parameter",
+    "UNKNOWN_FIELD": "only read fields that the type declares",
+    "INVALID_ENUM_VALUE": "compare against one of the enum's declared values",
+}
+
+
 def mariama_analyzer(tree):
-    """Call Mariama's semantic analyzer if it is in the repo. Adjust names to match hers."""
+    """Mariama's semantic analyzer (analyzer.py at the repo root), converted to our Diagnostic."""
     try:
-        import analyzer  # noqa: F401  (her module, at the repo root)
+        import analyzer
     except ImportError:
         return None
-    raw = analyzer.analyze(tree) or []
+    if hasattr(analyzer, "SemanticAnalyzer"):
+        raw = analyzer.SemanticAnalyzer().analyze(tree) or []
+    else:
+        raw = analyzer.analyze(tree) or []
     out = []
     for d in raw:
-        if isinstance(d, Diagnostic):
-            out.append(d)
-        elif isinstance(d, dict):
-            out.append(Diagnostic(d.get("phase", "semantic"), d.get("error_code", "E_SEMANTIC"),
-                                  d.get("message", ""), d.get("hint", ""), d.get("line")))
-        else:
-            out.append(Diagnostic("semantic", "E_SEMANTIC", str(d)))
+        code = getattr(d, "error_code", None) or (d.get("error_code") if isinstance(d, dict) else "E_SEMANTIC")
+        msg = getattr(d, "message", None) or (d.get("message", "") if isinstance(d, dict) else str(d))
+        line = getattr(d, "line", None) if not isinstance(d, dict) else d.get("line")
+        phase = getattr(d, "phase", None) or "semantic"
+        out.append(Diagnostic(phase, code, msg, HINTS.get(code, ""), line))
     return out
+
+
+PLACEHOLDER = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
+
+
+def pipeline_checks(tree):
+    """Data-flow checks on top of the analyzer (Track 6: data flows cleanly between prompts).
+    * E_UNKNOWN_PLACEHOLDER: a prompt uses {x} but the step has no parameter x, so Gemini would
+      get a literal "{x}" instead of data.
+    * E_MISSING_RETURN: some path through the workflow ends without a return.
+    """
+    diags = []
+    for name, s in steps_of(tree).items():
+        params = {p for p, _ in s["params"]}
+        for ph in PLACEHOLDER.findall(s["prompt"]):
+            if ph not in params:
+                diags.append(Diagnostic("semantic", "E_UNKNOWN_PLACEHOLDER",
+                                        f"step '{name}' prompt uses {{{ph}}} but '{ph}' is not a parameter",
+                                        f"add a parameter '{ph}' or use one of: {', '.join(sorted(params)) or 'none'}",
+                                        s["line"]))
+    for d in tree.children:
+        if isinstance(d, Tree) and d.data == "workflow_decl" and not _always_returns(d.children[-1]):
+            diags.append(Diagnostic("semantic", "E_MISSING_RETURN",
+                                    f"workflow '{d.children[0]}' can finish without returning a value",
+                                    "end every branch with `return ...;` or add a return after the if",
+                                    getattr(d.meta, "line", None)))
+    return diags
+
+
+def _always_returns(block):
+    for st in block.children:
+        if st.data == "return_stmt":
+            return True
+        if st.data == "if_stmt":
+            _, then_b, else_b = st.children
+            if else_b is not None and _always_returns(then_b) and _always_returns(else_b):
+                return True
+    return False
+
+
+# our budget code -> the analyzer code that already reports the same problem
+_OVERLAP = {"E_RETRY_CAP": "RETRY_LIMIT_EXCEEDED"}
 
 
 def check(source, budget=None):
     tree, diags = parse(source)
     if diags:
         return None, diags
-    sem = mariama_analyzer(tree)
-    diags = (sem or []) + budget_checks(tree, budget)
-    return tree, diags
+    sem = mariama_analyzer(tree) or []
+    seen = {d.error_code for d in sem}
+    ours = [d for d in budget_checks(tree, budget) + pipeline_checks(tree)
+            if _OVERLAP.get(d.error_code) not in seen]
+    return tree, sem + ours

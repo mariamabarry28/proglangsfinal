@@ -1,3 +1,7 @@
 __pycache__/
 .pytest_cache/
 logs/
+results/fake_cache/
+results/fake_tokens.jsonl
+.venv/
+cache/

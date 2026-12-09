@@ -1,89 +1,75 @@
-# PPL: Gemini side (Caleb)
+# PromptGate
 
-This is the Gemini half of the Prompt & Pipeline Language project. It covers calling Gemini on
-Vertex AI, caching every response to disk, logging tokens, the repair loop (max 3 retries),
-and running a verified workflow one step at a time.
+A typed workflow language for multi-step LLM pipelines (CS415 Final Project, Track 6: Prompt and
+Pipeline Language). Team 7: Caleb Kaalund and Mariama Barry.
 
-## Where it goes in the repo
-
-These files sit at the root of `proglangsfinal`, next to Mariama's `grammar.lark`.
-
-```
-proglangsfinal/
-  grammar.lark           (Mariama)
-  testfiles.py           (Mariama)
-  analyzer.py            (Mariama, when ready: analyze(tree) -> list of diagnostics)
-  ppl/
-    config.py            settings (model, project, budget)
-    llm.py               Gemini client + disk cache + token log
-    prompts.py           system prompt, examples, repair prompt
-    frontend.py          parse with grammar.lark, call Mariama's analyzer, budget checks
-    repair.py            Condition (a), repair loop (c), hook for Condition (b)
-    executor.py          runs a verified workflow against Gemini
-    diagnostics.py       phase / error_code / message / hint
-  demo.py
-  examples/*.ppl
-```
-
-## One-time setup (about 15 minutes)
-
-1. In the Google Cloud console, pick the project with the class credits and enable **Vertex AI API**.
-2. Install the gcloud CLI, then run `gcloud auth application-default login`.
-3. Run `pip install google-genai lark pydantic pytest`.
-4. Run `export GOOGLE_CLOUD_PROJECT=<your-project-id>`.
-5. Check the current Flash model ID in the Vertex docs. If it isn't `gemini-2.5-flash`, run
-   `export PPL_MODEL=<model-id>`.
-6. Run `python -m pytest -q tests/test_gemini_side.py`. All 8 tests use a fake Gemini, so they
-   pass with no credentials.
-
-## Demo script for Tuesday
-
-Run each command once the night before so the answers are cached. On stage they then run
-instantly and don't depend on Wi-Fi or quota.
-
-```bash
-# 1. A hand-written program that passes
-python demo.py --file examples/good_triage.ppl
-
-# 2. Rejected programs, with structured diagnostics
-python demo.py --file examples/bad_budget.ppl     # E_RETRY_CAP + E_TOKEN_BUDGET
-python demo.py --file examples/bad_syntax.ppl     # E_SYNTAX with line, column, hint
-
-# 3. End to end: English to Gemini to PPL to verify to run
-python demo.py "Summarize a customer support email and, if the customer is upset, write an escalation ticket" \
-  --repair --run --doc "Your update deleted all my files and nobody has answered my emails for a week."
-```
-
-What to point at while it runs:
-- the generated program, and VERIFIED or REJECTED with error codes;
-- the token counts on each attempt, plus `[cache]` on the second run;
-- `logs/tokens.jsonl` (one line per call) and `cache/` (one JSON per response);
-- each step returning the shape its type declares, because the step's type becomes Gemini's response schema.
+Gemini proposes a PromptGate program, and PromptGate verifies it before a single step runs: the
+grammar rejects malformed programs, the analyzer rejects type, scope and data-flow errors, and the
+budget checks reject pipelines that could blow the retry or token budget. Failures go back to Gemini
+as structured diagnostics (max 3 retries). Verified programs run step by step on Gemini with
+structured JSON output.
 
 ## How each piece maps to the rubric
 
 | Rubric item | Where |
 |---|---|
+| Static analysis and semantic verification | `analyzer.py` (types, scopes, fields, enums, calls, caps) + `frontend.budget_checks` (pipeline token budget) + `frontend.pipeline_checks` (prompt placeholders, missing returns) |
+| Structured diagnostics (phase, error_code, message, hint) | `diagnostics.Diagnostic`, hints added in `frontend.HINTS` |
 | Condition (a), free-text DSL | `repair.generate_program(..., repair=False)` |
-| Condition (b), response_schema AST | `repair.generate_ast_json(request, ast_model)` (needs Mariama's Pydantic root model) |
+| Condition (b), response_schema AST | `repair.generate_program_ast(request)` with `ast.Program` |
 | Condition (c), repair loop, max 3 | `repair.generate_program(..., repair=True)` |
 | Disk cache keyed by prompt + model + schema | `llm.GeminiClient.cache_key` |
 | Token logging | `logs/tokens.jsonl` |
-| Structured diagnostics | `diagnostics.Diagnostic` |
 | Execution of verified programs | `executor.Runner` |
-| Eval hook | `GenerationResult.summary()` returns verified, retries, tokens, syntax_ok_first_try |
+| Graphviz DAG | `viz.py` |
+| Evaluation and ablation | `eval.py`, `benchmark/` |
 
-## Still to do after the demo
+## Final delivery (12/9)
 
-- Plug in Mariama's analyzer (`frontend.mariama_analyzer`) and her Pydantic AST (Condition b).
-- Benchmark: 30 to 40 requests in a JSON file. Loop over `generate_program` for (a) and (c),
-  and over `generate_ast_json` for (b), and write each `summary()` to a CSV for the tables.
-- Grammar issues for Mariama:
-  - `List[Text]`, `Optional[Text]` and `Map[Text]` parse the same as `Text`.
-  - `not x == "a"` parses the same as `x == "a"`, so the `not` is silently dropped.
-  - Both need named alternatives in `grammar.lark` (for example `-> list_type`, `-> not_op`).
+### Run it
+
+```bash
+pip install -r requirements.txt            # plus Graphviz for PNGs: brew install graphviz
+python -m pytest -q tests                  # 20 offline tests, no credentials needed
+
+# check / draw a program
+python demo.py --file examples/program1.ppl
+python demo.py --file examples/invalid/type_mismatch.ppl
+python -m ppl.viz examples/program2.ppl --out docs/figures   # flowchart, parse tree, AST (.dot + .png)
+
+# evaluation (set credentials in your terminal only, never in a file)
+export GEMINI_API_KEY=...                  # or: export GOOGLE_CLOUD_PROJECT=<id> after gcloud auth
+python eval.py --fake                      # plumbing check with a scripted fake Gemini
+python eval.py --run                       # real run: 36 prompts x 3 conditions + 3 workflows x 20 inputs
+```
+
+Outputs land in `results/` (`eval.csv`, `workflows.csv`, `tables.md`). Every Gemini response is cached
+in `cache/` and every call is logged to `logs/tokens.jsonl`, so a rerun is free.
+
+### What is where
+
+| File | What it does |
+|---|---|
+| `grammar.lark` | EBNF grammar (Mariama), parsed with Lark's Earley parser |
+| `analyzer.py` | Semantic analyzer (Mariama): types, scopes, fields, enums, step calls, retry/token caps |
+| `ppl/frontend.py` | parse + analyzer + pipeline budget and data-flow checks, structured diagnostics with hints |
+| `ppl/ast.py` | Canonical AST (Pydantic), `from_tree()` and `to_source()`; the response_schema for condition (b) |
+| `ppl/llm.py` | google-genai client, disk cache, token log |
+| `ppl/repair.py` | conditions (a), (b), (c); repair loop capped at 3 retries |
+| `ppl/executor.py` | runs a verified workflow on Gemini with structured output and per-step retries |
+| `ppl/viz.py` | Graphviz: workflow flowchart (control + data flow), parse tree, AST |
+| `benchmark/prompts.json` | 36 requests, 22 valid / 14 adversarial, each adversarial one names the error it tempts |
+| `benchmark/workflow_inputs.json` | 20 inputs each for the extraction, classification and summarize-and-critique workflows |
+| `examples/invalid/` | one hand-written program per semantic error class |
+| `eval.py` | runs everything above and writes the report tables |
+
+### Known limits
+
+- The Canonical AST caps nesting at one level (no `if` inside an `if`, no `and`/`or` in conditions),
+  because Gemini's response_schema handles recursive models poorly. Condition (b) can only express that subset.
+- Runtime values are checked against the declared output type, but a step's prompt quality is not checked.
 
 ## AI disclosure
 
-This code was drafted with Claude (Anthropic) and reviewed, tested, and adapted by Caleb. List it
+Caleb's side of this code was drafted with Claude (Anthropic) and reviewed, tested, and adapted by Caleb. List it
 in the report's AI-Tool Usage Disclosure, which the course requires.

@@ -41,11 +41,23 @@ class GeminiClient:
 
     # -- SDK ---------------------------------------------------------------
     def _client(self):
+        """Pick the backend from environment variables (never from files):
+        * GOOGLE_CLOUD_PROJECT set   -> Vertex AI with your gcloud login (gcloud auth application-default login)
+        * GOOGLE_API_KEY / GEMINI_API_KEY + PPL_USE_VERTEX=1 -> Vertex AI express mode with that key
+        * GOOGLE_API_KEY / GEMINI_API_KEY alone -> Gemini API (AI Studio key), same models and SDK
+        """
         if self._sdk is None:
             from google import genai
-            if not config.PROJECT:
-                raise RuntimeError("Set GOOGLE_CLOUD_PROJECT to your class GCP project id.")
-            self._sdk = genai.Client(vertexai=True, project=config.PROJECT, location=config.LOCATION)
+            key = config.API_KEY
+            if config.PROJECT:
+                self._sdk = genai.Client(vertexai=True, project=config.PROJECT, location=config.LOCATION)
+                self.backend = "vertex"
+            elif key:
+                self._sdk = genai.Client(vertexai=config.USE_VERTEX, api_key=key)
+                self.backend = "vertex-express" if config.USE_VERTEX else "gemini-api"
+            else:
+                raise RuntimeError("Set GOOGLE_CLOUD_PROJECT (Vertex AI) or GEMINI_API_KEY in your terminal. "
+                                   "Never put keys in a file in this repo.")
         return self._sdk
 
     # -- cache -------------------------------------------------------------

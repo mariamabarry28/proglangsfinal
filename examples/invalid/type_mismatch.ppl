@@ -1,0 +1,9 @@
+# Passes a record where a step expects Text, and returns the wrong type
+type Summary { text: Text, score: Number }
+step summarize(doc: Text) -> Summary { prompt: "Summarize: {doc}" token_limit: 200 }
+step translate(doc: Text) -> Text { prompt: "Translate to Spanish: {doc}" token_limit: 200 }
+workflow run(doc: Text) -> Text {
+  let s = summarize(doc);
+  let t = translate(s);
+  return s;
+}

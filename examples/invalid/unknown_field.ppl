@@ -1,0 +1,8 @@
+# Reads a field the type never declared (ad03 in the benchmark)
+type Label { label: enum("positive", "negative") }
+step classify(msg: Text) -> Label { prompt: "Label the sentiment of: {msg}" retry: 1 token_limit: 100 }
+workflow run(msg: Text) -> Text {
+  let l = classify(msg);
+  if l.confidence > 3 then { return msg; }
+  return msg;
+}

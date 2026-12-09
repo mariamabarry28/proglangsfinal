@@ -1,0 +1,37 @@
+start : decl+ 
+?decl: type_decl | workflow_decl | step_decl
+type_decl: "type" NAME "{" NAME ":" type_expr ("," NAME ":" type_expr)* ","? "}"
+?type_expr: PRIMITIVE
+| NAME
+| "List" "[" type_expr "]"
+| "Map" "[" type_expr "]"
+| "Optional" "[" type_expr "]"
+| "enum" "(" STRING ("," STRING)* ")"
+step_decl: "step" NAME "(" [param ("," param)*] ")" "->" type_expr "{" prompt [retry] [token_limit] "}"
+param: NAME ":" type_expr
+prompt: "prompt" ":" STRING
+retry: "retry" ":" INT
+token_limit: "token_limit" ":" INT
+workflow_decl: "workflow" NAME "(" [param ("," param)*] ")" "->" type_expr block
+block: "{" stmt+ "}"
+?stmt: let_stmt | if_stmt | return_stmt
+let_stmt: "let" NAME "=" call ";"
+if_stmt: "if" expr "then" block ["else" block]
+return_stmt: "return" expr ";"
+call: NAME "(" [expr ("," expr)*] ")"
+?expr: or_expr
+?or_expr: and_expr ("or" and_expr)*
+?and_expr: not_expr ("and" not_expr)*
+?not_expr: "not" not_expr | comparison
+?comparison: atom (COMP_OP atom)?
+?atom: call | field_access | NAME | STRING | NUMBER | "(" expr ")"
+field_access: NAME (("." NAME))+
+PRIMITIVE: "Text" | "Int" | "Float" | "Bool"
+COMP_OP: "==" | "!=" | "<=" | ">=" | "<" | ">"
+NAME: /[a-zA-Z_][a-zA-Z0-9_]*/
+STRING: /"[^"]*"/
+NUMBER: /\d+(\.\d+)?/
+INT: /\d+/
+%import common.WS
+%ignore WS
+%ignore /#[^\n]*/

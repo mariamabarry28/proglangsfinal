@@ -1,0 +1,31 @@
+type Critique {
+  score: Number,
+  feedback: Text
+}
+
+step summarize(doc: Text) -> Text {
+  prompt: "Summarize this document in 3 sentences: {doc}"
+  retry: 2
+  token_limit: 300
+}
+
+step critique(doc: Text, draft: Text) -> Critique {
+  prompt: "Score this summary (1-5) of {doc}: {draft}. Give feedback."
+  retry: 2
+  token_limit: 250
+}
+
+step revise(draft: Text, notes: Text) -> Text {
+  prompt: "Rewrite {draft} using this feedback: {notes}"
+  token_limit: 300
+}
+
+workflow summarize_and_refine(article: Text) -> Text {
+  let draft = summarize(article);
+  let review = critique(article, draft);
+  if review.score < 4 then {
+    let final = revise(draft, review.feedback);
+    return final;
+  }
+  return draft;
+}

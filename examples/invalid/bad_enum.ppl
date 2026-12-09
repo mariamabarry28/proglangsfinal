@@ -1,0 +1,9 @@
+# Branch predicate compares an enum to a value it can never have
+type Ticket { priority: enum("low", "high") }
+step triage(msg: Text) -> Ticket { prompt: "Rate the priority of: {msg}" token_limit: 100 }
+step escalate(msg: Text) -> Text { prompt: "Write an escalation for: {msg}" token_limit: 150 }
+workflow run(msg: Text) -> Text {
+  let t = triage(msg);
+  if t.priority == "urgent" then { let e = escalate(msg); return e; }
+  return msg;
+}

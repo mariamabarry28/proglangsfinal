@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parent.parent
 MODEL = os.environ.get("PPL_MODEL", "gemini-2.5-flash")
 PROJECT = os.environ.get("GOOGLE_CLOUD_PROJECT", "")
 LOCATION = os.environ.get("GOOGLE_CLOUD_LOCATION", "us-central1")
+API_KEY = os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY", "")
+USE_VERTEX = os.environ.get("PPL_USE_VERTEX", "") == "1"
 TEMPERATURE = float(os.environ.get("PPL_TEMPERATURE", "0.1"))
 
 _default_grammar = ROOT / "grammar.lark"

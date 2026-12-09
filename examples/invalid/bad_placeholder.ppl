@@ -1,0 +1,6 @@
+# Prompt template refers to {article}, which is not a parameter, and one path never returns
+step summarize(doc: Text) -> Text { prompt: "Summarize this article: {article}" token_limit: 200 }
+workflow run(doc: Text) -> Text {
+  let s = summarize(doc);
+  if s == "" then { return doc; }
+}

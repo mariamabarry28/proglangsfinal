@@ -3,8 +3,8 @@
 condition "a": Gemini writes PPL text; our parser + checks verify it.
 repair=True  : Condition (c). On failure, diagnostics go back to Gemini, max 3 retries.
 
-Condition (b) (Gemini fills the Pydantic AST through response_schema) needs Mariama's AST
-models. generate_ast_json() is ready for them: pass her root model class as `ast_model`.
+condition "b": Gemini fills the Pydantic AST (ppl/ast.py) through response_schema, so it cannot
+make a syntax error. The AST is printed back to PromptGate text and goes through the same checks.
 """
 import re
 from dataclasses import dataclass, field
@@ -75,13 +75,35 @@ def generate_program(request, client=None, repair=False, max_retries=None, budge
 
 
 def generate_ast_json(request, ast_model, client=None):
-    """Condition (b): Gemini returns JSON matching Mariama's Pydantic AST; syntax errors cannot happen.
+    """Condition (b): Gemini returns JSON matching the Pydantic AST; syntax errors cannot happen.
     Returns (ast_object_or_None, error_or_None, LLMResult)."""
     client = client or GeminiClient()
     system = prompts.system_prompt(grammar_text(), config.PIPELINE_TOKEN_BUDGET) + \
-        "\nInstead of PPL text, return the program as JSON matching the given schema."
+        "\nInstead of PromptGate text, return the program as JSON matching the given schema."
     r = client.generate(prompts.request_prompt(request), system=system, schema=ast_model, tag="gen:b")
     try:
         return ast_model.model_validate_json(r.text), None, r
     except Exception as e:  # pydantic.ValidationError
         return None, str(e), r
+
+
+def generate_program_ast(request, client=None, budget=None):
+    """Condition (b) end to end: AST JSON -> PromptGate source -> same checks as (a)/(c).
+    Returns a GenerationResult so eval.py can treat all three conditions the same way."""
+    from .ast import Program
+    from .diagnostics import Diagnostic
+    budget = budget or config.PIPELINE_TOKEN_BUDGET
+    result = GenerationResult(request, "b", False, "", None)
+    ast_obj, err, r = generate_ast_json(request, Program, client)
+    if ast_obj is None:
+        # JSON did not match the schema (rare with response_schema, but it can be cut off)
+        diags = [Diagnostic("schema", "E_SCHEMA", (err or "invalid JSON").splitlines()[0],
+                            "Gemini output did not validate against the AST schema")]
+        program = r.text
+        tree = None
+    else:
+        program = ast_obj.to_source()
+        tree, diags = check(program, budget)
+    result.attempts.append(Attempt(program, diags, r.prompt_tokens, r.completion_tokens, r.cached))
+    result.program, result.tree, result.verified = program, tree, not diags
+    return result

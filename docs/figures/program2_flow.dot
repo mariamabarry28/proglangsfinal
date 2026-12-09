@@ -1,0 +1,25 @@
+digraph "summarize_and_refine" {
+  rankdir=TB;
+  node [fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  n1 [label="summarize_and_refine(article: Text)", shape="oval"];
+  n2 [label="output: Text", shape="oval"];
+  n3 [label="draft = summarize(article)\n-> Text | retry 2 | 300 tok", shape="box", style="rounded"];
+  n1 -> n3;
+  n4 [label="review = critique(article, draft)\n-> Critique | retry 2 | 250 tok", shape="box", style="rounded"];
+  n3 -> n4;
+  n1 -> n4 [style="dashed", color="gray50", arrowhead="open"];
+  n5 [label="review.score < 4", shape="diamond"];
+  n4 -> n5;
+  n6 [label="final = revise(draft, review.feedback)\n-> Text | 300 tok", shape="box", style="rounded"];
+  n5 -> n6 [label="true"];
+  n3 -> n6 [style="dashed", color="gray50", arrowhead="open"];
+  n4 -> n6 [style="dashed", color="gray50", arrowhead="open"];
+  n7 [label="return final", shape="box", style="filled", fillcolor="#e8f0fe"];
+  n6 -> n7;
+  n7 -> n2;
+  n8 [label="return draft", shape="box", style="filled", fillcolor="#e8f0fe"];
+  n5 -> n8 [label="false"];
+  n3 -> n8 [style="dashed", color="gray50", arrowhead="open"];
+  n8 -> n2;
+}

@@ -1,0 +1,15 @@
+digraph "run" {
+  rankdir=TB;
+  node [fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  n1 [label="run(doc: Text)", shape="oval"];
+  n2 [label="output: Text", shape="oval"];
+  n3 [label="s = summarize(doc)\n-> Summary | 200 tok", shape="box", style="rounded"];
+  n1 -> n3;
+  n4 [label="t = translate(s)\n-> Text | 200 tok", shape="box", style="rounded,filled", fillcolor="#fde2e1", color="#c5221f"];
+  n3 -> n4;
+  n5 [label="return s", shape="box", style="filled", fillcolor="#e8f0fe"];
+  n4 -> n5;
+  n3 -> n5 [style="dashed", color="gray50", arrowhead="open"];
+  n5 -> n2;
+}

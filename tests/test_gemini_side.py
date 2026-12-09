@@ -57,7 +57,9 @@ def test_good_program_verifies():
 
 def test_budget_and_retry_rejected():
     _, diags = check((HERE.parent / "examples" / "bad_budget.ppl").read_text())
-    assert {d.error_code for d in diags} == {"E_RETRY_CAP", "E_TOKEN_BUDGET"}
+    codes = {d.error_code for d in diags}
+    assert "E_TOKEN_BUDGET" in codes
+    assert codes & {"E_RETRY_CAP", "RETRY_LIMIT_EXCEEDED"}   # ours, or Mariama's analyzer (same check)
 
 
 def test_syntax_error_is_structured():
@@ -70,7 +72,8 @@ def test_repair_loop_recovers(tmp_path):
     c, sdk = client(tmp_path, ["```\n" + bad + "\n```", GOOD])
     res = generate_program("triage emails", client=c, repair=True)
     assert res.verified and res.retries == 1
-    assert "E_RETRY_CAP" in sdk.calls[1]          # diagnostic was fed back to Gemini
+    assert "RETRY_LIMIT_EXCEEDED" in sdk.calls[1] or "E_RETRY_CAP" in sdk.calls[1]   # fed back to Gemini
+    assert "hint" in sdk.calls[1]
 
 
 def test_no_repair_stops_after_one(tmp_path):

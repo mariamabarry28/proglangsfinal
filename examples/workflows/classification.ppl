@@ -1,0 +1,32 @@
+type TicketAnalysis {
+  sentiment: enum("positive", "neutral", "negative"),
+  urgency: Number
+}
+
+step analyze_ticket(msg: Text) -> TicketAnalysis {
+  prompt: "Extract sentiment and urgency (1-5) from: {msg}"
+  retry: 2
+  token_limit: 250
+}
+
+step escalate(msg: Text) -> Text {
+  prompt: "Write an urgent escalation alert for: {msg}"
+  retry: 1
+  token_limit: 150
+}
+
+step auto_reply(msg: Text) -> Text {
+  prompt: "Write a polite confirmation for: {msg}"
+  token_limit: 200
+}
+
+workflow triage(ticket: Text) -> Text {
+  let analysis = analyze_ticket(ticket);
+  if analysis.sentiment == "negative" then {
+    let res = escalate(ticket);
+    return res;
+  } else {
+    let res = auto_reply(ticket);
+    return res;
+  }
+}

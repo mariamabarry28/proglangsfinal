@@ -1,0 +1,26 @@
+type Contact {
+  name: Text,
+  email: Optional[Text],
+  company: Text,
+  intent: enum("sales", "support", "partnership", "other")
+}
+
+step extract_contact(msg: Text) -> Contact {
+  prompt: "Extract the sender's name, email (null if missing), company and why they are writing from: {msg}"
+  retry: 2
+  token_limit: 200
+}
+
+step draft_reply(msg: Text, intent: Text) -> Text {
+  prompt: "Write a two-sentence reply to this {intent} message: {msg}"
+  token_limit: 200
+}
+
+workflow intake(msg: Text) -> Contact {
+  let c = extract_contact(msg);
+  if c.intent == "other" then {
+    return c;
+  }
+  let reply = draft_reply(msg, c.intent);
+  return c;
+}
