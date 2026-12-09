@@ -71,5 +71,4 @@ in `cache/` and every call is logged to `logs/tokens.jsonl`, so a rerun is free.
 
 ## AI disclosure
 
-Caleb's side of this code was drafted with Claude (Anthropic) and reviewed, tested, and adapted by Caleb. List it
-in the report's AI-Tool Usage Disclosure, which the course requires.
+Caleb's side of this code was drafted with Claude (Anthropic) and reviewed, tested, and adapted by Caleb. 
