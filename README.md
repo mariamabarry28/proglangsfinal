@@ -69,6 +69,9 @@ in `cache/` and every call is logged to `logs/tokens.jsonl`, so a rerun is free.
   because Gemini's response_schema handles recursive models poorly. Condition (b) can only express that subset.
 - Runtime values are checked against the declared output type, but a step's prompt quality is not checked.
 
+##12/01 Demo for Environment Check
+Access Here: https://drive.google.com/file/d/1l91_d1tSJs5L6gR6nWFGoPXLU0Mm24WU/view?usp=sharing
+
 ## AI disclosure
 
 Caleb's side of this code was drafted with Claude (Anthropic) and reviewed, tested, and adapted by Caleb. 
