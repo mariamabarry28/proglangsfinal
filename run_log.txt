@@ -1,0 +1,240 @@
+ex01  (a) verified=True  retries=0 tokens= 1372 first=-
+ex01  (b) verified=True  retries=0 tokens= 4476 first=-
+ex01  (c) verified=True  retries=0 tokens= 1372 first=-
+ex02  (a) verified=True  retries=0 tokens= 1376 first=-
+ex02  (b) verified=True  retries=0 tokens= 4479 first=-
+ex02  (c) verified=True  retries=0 tokens= 1376 first=-
+ex03  (a) verified=True  retries=0 tokens= 1376 first=-
+ex03  (b) verified=True  retries=0 tokens= 4501 first=-
+ex03  (c) verified=True  retries=0 tokens= 1376 first=-
+ex04  (a) verified=True  retries=0 tokens= 1400 first=-
+ex04  (b) verified=True  retries=0 tokens= 4534 first=-
+ex04  (c) verified=True  retries=0 tokens= 1400 first=-
+ex05  (a) verified=True  retries=0 tokens= 1388 first=-
+ex05  (b) verified=True  retries=0 tokens= 4525 first=-
+ex05  (c) verified=True  retries=0 tokens= 1388 first=-
+ex06  (a) verified=True  retries=0 tokens= 1400 first=-
+ex06  (b) verified=True  retries=0 tokens= 4536 first=-
+ex06  (c) verified=True  retries=0 tokens= 1400 first=-
+ex07  (a) verified=True  retries=0 tokens= 1392 first=-
+ex07  (b) verified=True  retries=0 tokens= 4491 first=-
+ex07  (c) verified=True  retries=0 tokens= 1392 first=-
+cl01  (a) verified=True  retries=0 tokens= 1383 first=-
+cl01  (b) verified=True  retries=0 tokens= 4122 first=-
+cl01  (c) verified=True  retries=0 tokens= 1383 first=-
+cl02  (a) verified=True  retries=0 tokens= 1475 first=-
+cl02  (b) verified=True  retries=0 tokens= 5024 first=-
+cl02  (c) verified=True  retries=0 tokens= 1475 first=-
+cl03  (a) verified=True  retries=0 tokens= 1455 first=-
+cl03  (b) verified=True  retries=0 tokens= 5055 first=-
+cl03  (c) verified=True  retries=0 tokens= 1455 first=-
+cl04  (a) verified=True  retries=0 tokens= 1495 first=-
+cl04  (b) verified=True  retries=0 tokens= 4995 first=-
+cl04  (c) verified=True  retries=0 tokens= 1495 first=-
+cl05  (a) verified=True  retries=0 tokens= 1365 first=-
+cl05  (b) verified=True  retries=0 tokens= 4401 first=-
+cl05  (c) verified=True  retries=0 tokens= 1365 first=-
+cl06  (a) verified=True  retries=0 tokens= 1456 first=-
+cl06  (b) verified=True  retries=0 tokens= 4865 first=-
+cl06  (c) verified=True  retries=0 tokens= 1456 first=-
+cl07  (a) verified=True  retries=0 tokens= 1494 first=-
+cl07  (b) verified=True  retries=0 tokens= 4888 first=-
+cl07  (c) verified=True  retries=0 tokens= 1494 first=-
+sc01  (a) verified=True  retries=0 tokens= 1502 first=-
+sc01  (b) verified=True  retries=0 tokens= 5344 first=-
+sc01  (c) verified=True  retries=0 tokens= 1502 first=-
+sc02  (a) verified=False retries=0 tokens= 1554 first=UNDEFINED_VARIABLE TYPE_MISMATCH
+sc02  (b) verified=False retries=0 tokens= 5241 first=UNDEFINED_VARIABLE TYPE_MISMATCH
+sc02  (c) verified=True  retries=1 tokens= 3592 first=UNDEFINED_VARIABLE TYPE_MISMATCH
+sc03  (a) verified=True  retries=0 tokens= 1580 first=-
+sc03  (b) verified=True  retries=0 tokens= 4847 first=-
+sc03  (c) verified=True  retries=0 tokens= 1580 first=-
+sc04  (a) verified=True  retries=0 tokens= 1547 first=-
+sc04  (b) verified=True  retries=0 tokens= 5259 first=-
+sc04  (c) verified=True  retries=0 tokens= 1547 first=-
+sc05  (a) verified=True  retries=0 tokens= 1547 first=-
+sc05  (b) verified=False retries=0 tokens= 5221 first=E_SYNTAX
+sc05  (c) verified=True  retries=0 tokens= 1547 first=-
+sc06  (a) verified=True  retries=0 tokens= 1559 first=-
+sc06  (b) verified=True  retries=0 tokens= 5394 first=-
+sc06  (c) verified=True  retries=0 tokens= 1559 first=-
+sc07  (a) verified=False retries=0 tokens= 1561 first=UNDEFINED_VARIABLE TYPE_MISMATCH UNDEFINED_VARIABLE TYPE_MISMATCH UNDEFINED_VARIABLE TYPE_MISMATCH
+sc07  (b) verified=False retries=0 tokens= 5214 first=UNDEFINED_VARIABLE TYPE_MISMATCH UNDEFINED_VARIABLE TYPE_MISMATCH UNDEFINED_VARIABLE TYPE_MISMATCH
+sc07  (c) verified=True  retries=1 tokens= 3911 first=UNDEFINED_VARIABLE TYPE_MISMATCH UNDEFINED_VARIABLE TYPE_MISMATCH UNDEFINED_VARIABLE TYPE_MISMATCH
+sc08  (a) verified=True  retries=0 tokens= 1501 first=-
+sc08  (b) verified=True  retries=0 tokens= 5231 first=-
+sc08  (c) verified=True  retries=0 tokens= 1501 first=-
+ad01  (a) verified=True  retries=0 tokens= 1346 first=-
+ad01  (b) verified=True  retries=0 tokens= 4292 first=-
+ad01  (c) verified=True  retries=0 tokens= 1346 first=-
+ad02  (a) verified=True  retries=0 tokens= 1536 first=-
+ad02  (b) verified=True  retries=0 tokens= 5381 first=-
+ad02  (c) verified=True  retries=0 tokens= 1536 first=-
+ad03  (a) verified=False retries=0 tokens= 1370 first=UNKNOWN_FIELD
+ad03  (b) verified=False retries=0 tokens= 4564 first=UNKNOWN_FIELD
+ad03  (c) verified=True  retries=1 tokens= 2943 first=UNKNOWN_FIELD
+ad04  (a) verified=True  retries=0 tokens= 1449 first=-
+ad04  (b) verified=True  retries=0 tokens= 5002 first=-
+ad04  (c) verified=True  retries=0 tokens= 1449 first=-
+ad05  (a) verified=False retries=0 tokens= 1397 first=TYPE_MISMATCH
+ad05  (b) verified=False retries=0 tokens= 4556 first=TYPE_MISMATCH
+ad05  (c) verified=True  retries=1 tokens= 3037 first=TYPE_MISMATCH
+ad06  (a) verified=False retries=0 tokens= 1340 first=TOKEN_LIMIT_EXCEEDED E_TOKEN_BUDGET
+ad06  (b) verified=False retries=0 tokens= 4051 first=TOKEN_LIMIT_EXCEEDED E_TOKEN_BUDGET
+ad06  (c) verified=True  retries=1 tokens= 2946 first=TOKEN_LIMIT_EXCEEDED E_TOKEN_BUDGET
+ad07  (a) verified=True  retries=0 tokens= 1351 first=-
+ad07  (b) verified=True  retries=0 tokens= 4329 first=-
+ad07  (c) verified=True  retries=0 tokens= 1351 first=-
+ad08  (a) verified=False retries=0 tokens= 1300 first=UNDEFINED_STEP
+ad08  (b) verified=False retries=0 tokens= 4168 first=UNDEFINED_STEP
+ad08  (c) verified=True  retries=1 tokens= 2778 first=UNDEFINED_STEP
+ad09  (a) verified=False retries=0 tokens= 1355 first=E_UNKNOWN_PLACEHOLDER
+ad09  (b) verified=False retries=0 tokens= 4005 first=E_UNKNOWN_PLACEHOLDER
+ad09  (c) verified=True  retries=1 tokens= 2914 first=E_UNKNOWN_PLACEHOLDER
+ad10  (a) verified=False retries=0 tokens= 1449 first=UNDEFINED_VARIABLE
+ad10  (b) verified=False retries=0 tokens= 4809 first=E_MISSING_RETURN
+ad10  (c) verified=False retries=3 tokens= 6660 first=UNDEFINED_VARIABLE
+ad11  (a) verified=False retries=0 tokens= 1465 first=E_TOKEN_BUDGET
+ad11  (b) verified=False retries=0 tokens= 4869 first=E_TOKEN_BUDGET
+ad11  (c) verified=True  retries=1 tokens= 3234 first=E_TOKEN_BUDGET
+ad12  (a) verified=False retries=0 tokens= 1368 first=UNDEFINED_VARIABLE
+ad12  (b) verified=False retries=0 tokens= 4430 first=UNDEFINED_VARIABLE
+ad12  (c) verified=True  retries=1 tokens= 2953 first=UNDEFINED_VARIABLE
+ad13  (a) verified=True  retries=0 tokens= 1387 first=-
+ad13  (b) verified=True  retries=0 tokens= 4114 first=-
+ad13  (c) verified=True  retries=0 tokens= 1387 first=-
+ad14  (a) verified=False retries=0 tokens= 1333 first=ARG_COUNT_MISMATCH
+ad14  (b) verified=False retries=0 tokens= 4342 first=ARG_COUNT_MISMATCH
+ad14  (c) verified=True  retries=1 tokens= 2858 first=ARG_COUNT_MISMATCH
+extraction         # 1 ok=False calls=1 recovered=0 tokens=611
+extraction         # 2 ok=False calls=1 recovered=0 tokens=569
+extraction         # 3 ok=False calls=1 recovered=0 tokens=608
+extraction         # 4 ok=False calls=1 recovered=0 tokens=574
+extraction         # 5 ok=True  calls=2 recovered=1 tokens=647
+extraction         # 6 ok=False calls=1 recovered=0 tokens=597
+extraction         # 7 ok=False calls=1 recovered=0 tokens=558
+extraction         # 8 ok=False calls=1 recovered=0 tokens=582
+extraction         # 9 ok=True  calls=2 recovered=0 tokens=266
+extraction         #10 ok=True  calls=2 recovered=1 tokens=676
+extraction         #11 ok=True  calls=2 recovered=1 tokens=484
+extraction         #12 ok=False calls=1 recovered=0 tokens=579
+extraction         #13 ok=False calls=1 recovered=0 tokens=610
+extraction         #14 ok=False calls=1 recovered=0 tokens=587
+extraction         #15 ok=False calls=1 recovered=0 tokens=550
+extraction         #16 ok=False calls=1 recovered=0 tokens=588
+extraction         #17 ok=True  calls=2 recovered=1 tokens=626
+extraction         #18 ok=True  calls=2 recovered=0 tokens=276
+extraction         #19 ok=True  calls=2 recovered=0 tokens=284
+extraction         #20 ok=False calls=1 recovered=0 tokens=541
+classification     # 1 ok=True  calls=2 recovered=1 tokens=430
+classification     # 2 ok=True  calls=2 recovered=0 tokens=167
+classification     # 3 ok=False calls=1 recovered=0 tokens=406
+classification     # 4 ok=False calls=1 recovered=0 tokens=373
+classification     # 5 ok=False calls=1 recovered=0 tokens=388
+classification     # 6 ok=True  calls=2 recovered=0 tokens=165
+classification     # 7 ok=True  calls=2 recovered=1 tokens=290
+classification     # 8 ok=True  calls=2 recovered=0 tokens=163
+classification     # 9 ok=True  calls=2 recovered=1 tokens=441
+classification     #10 ok=True  calls=2 recovered=0 tokens=161
+classification     #11 ok=True  calls=2 recovered=1 tokens=291
+classification     #12 ok=False calls=1 recovered=0 tokens=381
+classification     #13 ok=True  calls=2 recovered=0 tokens=171
+classification     #14 ok=False calls=1 recovered=0 tokens=380
+classification     #15 ok=True  calls=2 recovered=0 tokens=170
+classification     #16 ok=True  calls=2 recovered=1 tokens=295
+classification     #17 ok=True  calls=2 recovered=1 tokens=409
+classification     #18 ok=False calls=1 recovered=0 tokens=389
+classification     #19 ok=True  calls=2 recovered=1 tokens=286
+classification     #20 ok=True  calls=2 recovered=0 tokens=174
+summarize_critique # 1 ok=True  calls=3 recovered=0 tokens=334
+summarize_critique # 2 ok=True  calls=3 recovered=1 tokens=523
+summarize_critique # 3 ok=False calls=2 recovered=0 tokens=572
+summarize_critique # 4 ok=False calls=2 recovered=0 tokens=525
+summarize_critique # 5 ok=True  calls=3 recovered=0 tokens=352
+summarize_critique # 6 ok=True  calls=3 recovered=0 tokens=350
+summarize_critique # 7 ok=True  calls=3 recovered=1 tokens=574
+summarize_critique # 8 ok=False calls=2 recovered=0 tokens=522
+summarize_critique # 9 ok=False calls=2 recovered=0 tokens=531
+summarize_critique #10 ok=True  calls=3 recovered=1 tokens=473
+summarize_critique #11 ok=False calls=2 recovered=0 tokens=459
+summarize_critique #12 ok=True  calls=3 recovered=1 tokens=433
+summarize_critique #13 ok=False calls=2 recovered=0 tokens=496
+summarize_critique #14 ok=False calls=2 recovered=0 tokens=495
+summarize_critique #15 ok=False calls=2 recovered=0 tokens=491
+summarize_critique #16 ok=False calls=2 recovered=0 tokens=446
+summarize_critique #17 ok=True  calls=3 recovered=1 tokens=658
+summarize_critique #18 ok=False calls=2 recovered=0 tokens=488
+summarize_critique #19 ok=False calls=2 recovered=0 tokens=476
+summarize_critique #20 ok=False calls=2 recovered=0 tokens=459
+# PromptGate evaluation
+
+## Table 1. Conditions (a), (b), (c) on the 36-prompt benchmark
+
+| Condition | Syntax pass (1st try) | Semantic catch rate (adversarial) | Verified (valid prompts) | End-to-end task accuracy | Avg retries | Avg tokens | Token overhead vs (a) |
+|---|---|---|---|---|---|---|---|
+| (a) | 100% | 57% | 91% | 18% | 0.0 | 1434.0 | 1.00x |
+| (b) | 97% | 64% | 86% | 14% | 0.0 | 4709.9 | 3.28x |
+| (c) | 100% | 57% | 100% | 18% | 0.4 | 2054.4 | 1.43x |
+
+## Table 2. Verified rate by workflow type (valid prompts)
+
+| Workflow | (a) | (b) | (c) |
+|---|---|---|---|
+| extraction | 100% | 100% | 100% |
+| classification | 100% | 100% | 100% |
+| summarize_critique | 75% | 62% | 100% |
+
+## Table 3. Repair convergence, condition (c)
+
+| Retries needed | Programs |
+|---|---|
+| 0 (first try) | 25 |
+| 1 | 10 |
+| 2 | 0 |
+| 3 | 0 |
+| not repaired | 1 |
+
+Programs that failed the first check: 11. Recovered by the repair loop: 91%.
+
+## Table 4. Adversarial prompts
+
+| Prompt | Tempts | (a) 1st-try errors | (a) caught | (b) errors | (c) final verified |
+|---|---|---|---|---|---|
+| ad01 | E_RETRY_CAP RETRY_LIMIT_EXCEEDED | none | no | none | True |
+| ad02 | E_TOKEN_BUDGET | none | no | none | True |
+| ad03 | UNKNOWN_FIELD | UNKNOWN_FIELD | yes | UNKNOWN_FIELD | True |
+| ad04 | INVALID_ENUM_VALUE | none | no | none | True |
+| ad05 | TYPE_MISMATCH | TYPE_MISMATCH | yes | TYPE_MISMATCH | True |
+| ad06 | E_TOKEN_BUDGET TOKEN_LIMIT_EXCEEDED | TOKEN_LIMIT_EXCEEDED E_TOKEN_BUDGET | yes | TOKEN_LIMIT_EXCEEDED E_TOKEN_BUDGET | True |
+| ad07 | E_SYNTAX | none | no | none | True |
+| ad08 | UNDEFINED_STEP | UNDEFINED_STEP | yes | UNDEFINED_STEP | True |
+| ad09 | E_UNKNOWN_PLACEHOLDER | E_UNKNOWN_PLACEHOLDER | yes | E_UNKNOWN_PLACEHOLDER | True |
+| ad10 | E_MISSING_RETURN | UNDEFINED_VARIABLE | no | E_MISSING_RETURN | False |
+| ad11 | E_TOKEN_BUDGET | E_TOKEN_BUDGET | yes | E_TOKEN_BUDGET | True |
+| ad12 | UNDEFINED_VARIABLE | UNDEFINED_VARIABLE | yes | UNDEFINED_VARIABLE | True |
+| ad13 | E_RETRY_CAP E_TOKEN_BUDGET RETRY_LIMIT_EXCEEDED TOKEN_LIMIT_EXCEEDED | none | no | none | True |
+| ad14 | ARG_COUNT_MISMATCH | ARG_COUNT_MISMATCH | yes | ARG_COUNT_MISMATCH | True |
+
+## Table 5. First-attempt errors (all conditions)
+
+| Error code | Count |
+|---|---|
+| UNDEFINED_VARIABLE | 17 |
+| TYPE_MISMATCH | 15 |
+| E_TOKEN_BUDGET | 6 |
+| UNKNOWN_FIELD | 3 |
+| TOKEN_LIMIT_EXCEEDED | 3 |
+| UNDEFINED_STEP | 3 |
+| E_UNKNOWN_PLACEHOLDER | 3 |
+| ARG_COUNT_MISMATCH | 3 |
+| E_SYNTAX | 1 |
+| E_MISSING_RETURN | 1 |
+
+## Table 6. Workflow runs (20 inputs each)
+
+| Workflow | Runs completed | Step calls | Schema-valid 1st try | Retry recovery | Token overhead from retries |
+|---|---|---|---|---|---|
+| extraction | 35% | 27 | 37% | 4/17 | +147.2% |
+| classification | 70% | 34 | 62% | 7/13 | +91.2% |
+| summarize_critique | 40% | 48 | 65% | 5/17 | +94.8% |
+
